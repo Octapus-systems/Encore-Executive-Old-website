@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ee-primary: #EE7023;
+  --ee-primary-hover: #D16527;
+  --ee-black: #121212;
+  --ee-dark-grey: #161616;
+  --ee-dark-grey-2: #242424;
+  --ee-grey: #606060;
+  --ee-light: #C6C6C6;
+  --ee-white: #EDEDED;
+  --ee-yellow: #ECCD39;
+  --ee-cream: #F3EBD9;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-poppins: var(--font-poppins), sans-serif;
+  --font-lora: var(--font-lora), serif;
+  --font-chakra: var(--font-chakra-petch), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ee-dark-grey);
+    color: var(--ee-white);
+    font-family: var(--font-lora), Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.35em;
+    overflow-x: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Explicit font family utilities mapped to next/font CSS variables */
+.ee-font-poppins {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.ee-font-lora {
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+.ee-font-chakra {
+  font-family: var(--font-chakra-petch), sans-serif;
+}
+
+/* Hero Ken Burns zoom-out slideshow */
+@keyframes eeKenBurnsOut {
+  0% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ee-ken-burns-out {
+  animation: eeKenBurnsOut 7s ease-out forwards;
+}
+
+/* Entrance animations matching Elementor's fadeInDown / fadeInLeft / fadeInRight */
+@keyframes eeFadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes eeFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes eeFadeInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ee-animate-fade-in-down {
+  animation: eeFadeInDown 0.9s ease-out both;
+}
+
+.ee-animate-fade-in-left {
+  animation: eeFadeInLeft 0.9s ease-out both;
+}
+
+.ee-animate-fade-in-right {
+  animation: eeFadeInRight 0.9s ease-out both;
+}
+
+/* Desktop nav slide-underline pointer */
+.ee-nav-link {
+  position: relative;
+}
+
+.ee-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--ee-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
+}
+
+.ee-nav-link:hover::after,
+.ee-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Privacy policy nested ordered sections */
+.ee-privacy-content ol.sections {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.ee-privacy-content ol.sections > li.section {
+  margin-bottom: 2rem;
+}
+
+.ee-privacy-content ol.units {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.ee-privacy-content li.sectionTitle {
+  list-style: none;
+  margin-left: -1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.ee-privacy-content li.sectionTitle h3 {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--ee-primary);
+  line-height: 1.25;
+}
+
+.ee-privacy-content li.unit {
+  margin-bottom: 0.75rem;
+  line-height: 2;
+  color: var(--ee-dark-grey-2);
+  font-weight: 400;
+}
+
+.ee-privacy-content ol.listitem {
+  list-style: lower-alpha;
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.ee-privacy-content ol.listitem li {
+  margin-bottom: 0.35rem;
+}
+
+.ee-privacy-content a {
+  color: var(--ee-primary);
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+.ee-privacy-content a:hover {
+  color: var(--ee-black);
+}
+
+/* Rich text lists inside Services & Fleet dark banners */
+.ee-dark-richtext p {
+  margin-bottom: 1.25rem;
+}
+
+.ee-dark-richtext p:last-child {
+  margin-bottom: 0;
+}
+
+.ee-dark-richtext ul {
+  list-style: disc;
+  padding-left: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.ee-dark-richtext li {
+  margin-bottom: 0.35rem;
 }
