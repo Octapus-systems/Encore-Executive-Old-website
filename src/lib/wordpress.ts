@@ -30,14 +30,45 @@ export function getWordPressBaseUrl(): string {
   return WP_BASE_URL;
 }
 
+const BUNDLED_MEDIA_PATHS = new Set<string>([
+  "/wp-content/uploads/2024/05/favicon1.png",
+  "/wp-content/uploads/2024/08/1-Airport-Transfers-portrait.jpg",
+  "/wp-content/uploads/2024/08/2-event-chauffeur-portrait.jpg",
+  "/wp-content/uploads/2024/08/3-corporate-travel-portrait-1-1.jpg",
+  "/wp-content/uploads/2024/08/4-Wedding-Chauffeur-portrait-1.jpg",
+  "/wp-content/uploads/2024/08/5-exec-travel-portrait.jpg",
+  "/wp-content/uploads/2024/08/airport-transfers.jpg",
+  "/wp-content/uploads/2024/08/corporate-travel.jpg",
+  "/wp-content/uploads/2024/08/ee-logo.png",
+  "/wp-content/uploads/2024/08/event-chauffeur.jpg",
+  "/wp-content/uploads/2024/08/executive-travel.jpg",
+  "/wp-content/uploads/2024/08/s-class.png",
+  "/wp-content/uploads/2024/08/wedding-chauffeur.jpg",
+  "/wp-content/uploads/2024/10/cropped-favicon-512x512-1.png",
+  "/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-07-at-21.46.37_48419d84-1.jpg",
+  "/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-18-at-23.54.24-1.jpeg",
+  "/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-18-at-23.54.25-1.jpeg",
+  "/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-18-at-23.54.25-2-1.jpeg",
+  "/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-18-at-23.54.25-2.jpeg",
+  "/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-18-at-23.54.25-6.jpeg",
+]);
+
 /**
  * Resolve a WordPress media path (e.g. "/wp-content/uploads/..." or full URL)
- * to the active WordPress origin so images work seamlessly locally and in production.
+ * to bundled local static files in public/ (for instant Vercel/local serving)
+ * or the configured WordPress origin for unbundled CMS uploads.
  */
 export function resolveMediaUrl(urlOrPath: string): string {
   if (!urlOrPath) return "";
-  if (urlOrPath.startsWith("/wp-content/")) {
-    return `${WP_BASE_URL}${urlOrPath}`;
+  const relative = urlOrPath.replace(
+    /^https?:\/\/(localhost:8080|127\.0\.0\.1:8080|(?:staging\.|cms\.)?encoreexecutive\.co\.uk)/i,
+    ""
+  );
+  if (relative.startsWith("/wp-content/")) {
+    if (BUNDLED_MEDIA_PATHS.has(relative) || WP_BASE_URL === SITE_URL) {
+      return relative;
+    }
+    return `${WP_BASE_URL}${relative}`;
   }
   return urlOrPath.replace(
     /^https?:\/\/(localhost:8080|127\.0\.0\.1:8080|(?:staging\.|cms\.)?encoreexecutive\.co\.uk)/i,

@@ -5,8 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { CookieConsentAndAnalytics } from "@/components/CookieConsentAndAnalytics";
-import { getSiteMenus, getSiteUrl, resolveMediaUrl } from "@/lib/wordpress";
-import { SITE_INFO } from "@/data/site-content";
+import { getSiteMenus, getSiteUrl } from "@/lib/wordpress";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -34,10 +33,6 @@ export const metadata: Metadata = {
   title: "Home - Encore Executive Travel",
   description:
     "Luxury, reliability, and personalised service are at the heart of everything we do",
-  icons: {
-    icon: resolveMediaUrl(SITE_INFO.faviconPath),
-    apple: resolveMediaUrl("/wp-content/uploads/2024/10/cropped-favicon-512x512-1.png"),
-  },
 };
 
 export default async function RootLayout({
