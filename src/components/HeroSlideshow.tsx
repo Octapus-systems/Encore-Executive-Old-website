@@ -22,7 +22,7 @@ export function HeroSlideshow({ slides }: HeroSlideshowProps) {
   }, [slides.length]);
 
   return (
-    <section className="relative -mt-[90px] mb-[70px] overflow-hidden bg-[#121212] px-[20px] py-[200px] md:mb-[90px] md:px-[10px] md:py-[200px] lg:-mt-[100px] lg:mb-0 xl:-mt-[80px] xl:px-[20px] xl:py-[300px]">
+    <section className="relative -mt-[90px] mb-[70px] overflow-hidden bg-[#121212] px-[10px] py-[200px] md:mb-[90px] md:px-[10px] md:py-[200px] lg:-mt-[100px] lg:mb-0 lg:px-[20px] lg:py-[300px] min-[1367px]:-mt-[80px]">
       {/* Slideshow with Ken Burns zoom-out effect */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
         {slides.map((slide, idx) => {
@@ -40,7 +40,7 @@ export function HeroSlideshow({ slides }: HeroSlideshowProps) {
                 fill
                 priority={idx === 0}
                 sizes="100vw"
-                className={`object-cover object-center grayscale contrast-200 ${
+                className={`object-cover object-center ${
                   active ? "ee-ken-burns-out" : ""
                 }`}
               />
@@ -52,32 +52,37 @@ export function HeroSlideshow({ slides }: HeroSlideshowProps) {
       {/* Dark overlay (#121212 at 0.63 opacity, darken blend) */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[1] bg-[#121212]/63 mix-blend-darken"
+        className="absolute inset-0 z-[1]"
+        style={{
+          backgroundColor: "#121212",
+          opacity: 0.63,
+          mixBlendMode: "darken",
+        }}
       />
 
       {/* Hero foreground content */}
       <div className="relative z-10 mx-auto max-w-[1360px] px-[10px]">
-        <div className="w-full md:w-[60%] lg:w-[45.357%]">
-          <h1 className="ee-font-poppins mb-[20px] text-[36px] font-extralight uppercase leading-[40px] tracking-[3px] text-[#EDEDED] md:text-[49px] md:leading-[54px]">
+        <div className="w-full md:w-full lg:w-[60%] min-[1367px]:w-[45.357%]">
+          <h1 className="ee-font-poppins mb-[20px] text-[36px] font-extralight uppercase leading-[1.1em] tracking-[3px] text-[#EDEDED] md:text-[49px] md:leading-[1.1em]">
             Luxury Chauffeur Services
           </h1>
 
-          <p className="ee-font-lora mb-[40px] pr-0 text-[17px] font-normal capitalize leading-[1.35em] text-[#C6C6C6] md:mr-[120px] xl:mr-0 xl:pr-[30%]">
+          <p className="ee-font-lora mb-[40px] pr-0 text-[17px] font-normal capitalize leading-[1.35em] text-[#C6C6C6] md:mr-[120px] lg:mr-0 min-[1367px]:pr-[30%]">
             Luxury, Reliability, and Personalised Service are at the heart of
             everything we do
           </p>
 
-          <div className="flex flex-wrap items-center gap-y-[20px]">
+          <div className="flex flex-wrap items-center">
             <Link
               href="/about/"
-              className="ee-font-poppins mr-[20px] inline-block border-2 border-[#EE7023] bg-transparent px-[30px] py-[15px] text-[15px] font-normal uppercase leading-[1.1em] text-[#EDEDED] transition-colors hover:bg-[#EE7023] md:text-[16px]"
+              className="ee-font-poppins mr-[20px] mb-[20px] inline-block border-2 border-[#EE7023] bg-transparent px-[30px] py-[15px] text-[15px] font-normal uppercase leading-[1.1em] text-[#EDEDED] transition-colors hover:bg-[#EE7023] md:mb-0 md:text-[16px]"
             >
               Learn more
             </Link>
 
             <Link
               href="/enquire/"
-              className="ee-font-poppins mr-[20px] inline-block border-2 border-[#C9A34F] bg-[#EE7023] px-[30px] py-[15px] text-[15px] font-normal uppercase leading-[1.1em] text-[#EDEDED] transition-colors hover:border-[#EE7023] hover:bg-transparent md:text-[16px]"
+              className="ee-font-poppins mr-[20px] inline-block border-2 border-transparent bg-[#EE7023] px-[30px] py-[15px] text-[15px] font-normal uppercase leading-[1.1em] text-[#EDEDED] transition-colors hover:border-[#EE7023] hover:bg-transparent md:text-[16px]"
             >
               MAKE AN ENQUIRY
             </Link>

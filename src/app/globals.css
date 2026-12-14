@@ -117,7 +117,7 @@
   content: "";
   position: absolute;
   left: 0;
-  bottom: -6px;
+  bottom: 0;
   width: 100%;
   height: 2px;
   background-color: var(--ee-primary);
@@ -129,6 +129,190 @@
 .ee-nav-link:hover::after,
 .ee-nav-link[data-active="true"]::after {
   transform: scaleX(1);
+}
+
+/* WordPress Elementor header replication (post-142.css breakpoints) */
+.ee-header-outer {
+  width: 100%;
+  padding: 0 4%;
+}
+
+.ee-header-inner {
+  width: 100%;
+  max-width: 1600px;
+  min-height: 80px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 5%;
+  row-gap: 5%;
+}
+
+.ee-header-logo-wrap {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 10px 0 0 10px;
+  text-align: start;
+}
+
+.ee-header-logo-img {
+  display: block;
+  width: 321px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.ee-header-nav-wrap {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0 0 0 120px;
+}
+
+.ee-header-nav-list {
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.ee-header-nav-list > li {
+  display: flex;
+}
+
+.ee-header-nav-list > li:not(:first-child) > a {
+  margin-inline-start: 25.5px;
+}
+
+.ee-header-nav-list > li:not(:last-child) > a {
+  margin-inline-end: 25.5px;
+}
+
+.ee-header-cta-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 25px;
+  width: 270px;
+  flex: 0 0 auto;
+  padding: 0 10px 0 0;
+}
+
+.ee-header-fb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  flex-shrink: 0;
+  margin-bottom: -8px;
+}
+
+.ee-header-toggle-wrap {
+  display: none;
+}
+
+@media (max-width: 1366px) {
+  .ee-header-logo-wrap {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .ee-header-logo-img {
+    width: 100%;
+  }
+
+  .ee-header-nav-wrap {
+    width: 396.047px;
+    padding: 0;
+  }
+
+  .ee-header-cta-wrap {
+    width: 125px;
+    justify-content: flex-start;
+  }
+
+  .ee-header-fb {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ee-header-outer {
+    padding: 0 3%;
+  }
+
+  .ee-header-inner {
+    column-gap: 2%;
+    row-gap: 2%;
+  }
+
+  .ee-header-logo-wrap {
+    order: 1;
+    width: auto;
+    max-width: none;
+    padding: 0;
+  }
+
+  .ee-header-logo-img {
+    width: 363px;
+  }
+
+  .ee-header-nav-wrap {
+    display: none;
+  }
+
+  .ee-header-cta-wrap {
+    order: 2;
+    width: 26.641%;
+    justify-content: flex-end;
+  }
+
+  .ee-header-fb {
+    display: inline-flex;
+  }
+
+  .ee-header-toggle-wrap {
+    display: flex;
+    justify-content: flex-end;
+    order: 3;
+    width: 59.047px;
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .ee-header-inner {
+    flex-wrap: wrap;
+  }
+
+  .ee-header-logo-wrap {
+    order: 0;
+    flex: 1 0 auto;
+    width: 255px;
+    max-width: 100%;
+    align-self: center;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .ee-header-logo-img {
+    width: 100%;
+  }
+
+  .ee-header-cta-wrap {
+    display: none;
+  }
+
+  .ee-header-toggle-wrap {
+    order: 2;
+    width: 59.047px;
+    flex: 0 1 auto;
+  }
 }
 
 /* Privacy policy nested ordered sections */

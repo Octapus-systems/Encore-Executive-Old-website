@@ -15,7 +15,7 @@ export function PageBanner({ title }: PageBannerProps) {
         className="pointer-events-none absolute inset-0 bg-no-repeat opacity-40 mix-blend-lighten bg-[position:right_center] bg-cover md:bg-[length:696px_auto] lg:bg-[position:66%_50%] lg:bg-[length:34%_auto]"
         style={{
           backgroundImage: `url("${bgUrl}")`,
-          filter: "brightness(99%) contrast(15%) saturate(102%)",
+          filter: "brightness(99%) contrast(15%) saturate(102%) hue-rotate(320deg)",
         }}
       />
       <div className="relative z-10 mx-auto max-w-[1360px]">

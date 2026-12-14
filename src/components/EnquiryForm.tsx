@@ -166,9 +166,6 @@ export function EnquiryForm({ variant = "home" }: EnquiryFormProps) {
 
       {/* Name (First & Last) */}
       <div className={groupSpacing}>
-        <p className={`ee-font-poppins mb-2 text-[16px] font-medium ${labelColor}`}>
-          Name
-        </p>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <label
